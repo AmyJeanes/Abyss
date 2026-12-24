@@ -58,7 +58,7 @@ jobs:
         path: infrastructure
 
     - name: Connect to Kubernetes
-      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/connect-k8s@96cc3c6ff2fb334fccca860ddad3834d92919dce # main
+      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/connect-k8s@4d48cc1c51381eb886e62dd46effe899d7971e3b # main
       with:
         kubeconfig: "${{ secrets.KUBECONFIG }}"
         hostname: "${{ vars.KUBERNETES_API_HOSTNAME }}"
@@ -120,10 +120,10 @@ jobs:
       working-directory: charts
         
     - name: Wait for certificate to be ready
-      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/wait-kube-certificate@96cc3c6ff2fb334fccca860ddad3834d92919dce # main
+      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/wait-kube-certificate@4d48cc1c51381eb886e62dd46effe899d7971e3b # main
       with:
         name: "abyss-tls"
         
     - name: Disconnect from Kubernetes
       if: always()
-      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/disconnect-k8s@96cc3c6ff2fb334fccca860ddad3834d92919dce # main
+      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/disconnect-k8s@4d48cc1c51381eb886e62dd46effe899d7971e3b # main
